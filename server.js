@@ -72,6 +72,52 @@ app.delete('/api/mahasiswa/:id', (req,res)=>{
     })
 })
 
+//dosen
+//Routing get (ini harus diatas nya server) fungsi crud disini
+app.get('/api/dosen', (req,res)=>{
+    const sql ='SELECT * FROM dosen' //kalau panggil sql nanti menampilkan seluruh data tabel mahasiswa
+    db.query(sql, (error, results) => {
+        if(error) return res.status(500).json({error: error.message})
+            res.json(results)
+    })
+})
+
+//create
+app.post('/api/dosen', (req, res)=>{
+    const {namaDosen, Nidn, Fakultas} = req.body
+    const sql = 'INSERT INTO dosen (namaDosen, Nidn, Fakultas) VALUES(?,?,?)' //pengisian nanti langsung pakai js, ini nanti jadi bisa ke isi waktu btn submit
+
+    db.query(sql, [namaDosen, Nidn, Fakultas],(error,results)=>{
+        if(error) return res.status(500).json({error: error.message})
+        res.json({message: 'Data Berhasil Ditambahkan', id:results.insertId})
+    })
+})
+
+
+//update
+app.put('/api/dosen/:id', (req, res)=>{
+    const {id} = req.params
+    const {namaDosen, Nidn, Fakultas} = req.body;
+    const sql = 'UPDATE dosen SET namaDosen = ?, Nidn = ?, Fakultas = ? WHERE id = ?'
+    
+    db.query(sql,[namaDosen, Nidn, Fakultas, id], (error, results)=>{
+        if(error) return res.status(500).json
+        ({error: error.message})
+        res.json({message: 'Data berhasil diupdate'})
+    })
+})
+
+//delete
+app.delete('/api/dosen/:id', (req,res)=>{
+    const {id} = req.params
+    const sql = 'DELETE FROM dosen WHERE id = ?'
+
+    db.query(sql, [id], (error, results)=>{
+        if(error) return res.status(500).json({error: error.message})
+            res.json({message: 'Data berhasil dihapus'})
+    })
+})
+
 //jalankan server 
 app.listen(PORT, ()=>{
     console.log(`Server API berjalan di http://localhost:${PORT}`) //kalau pakai ` bisa otomatis dibaca jadi skrip
